@@ -1,0 +1,63 @@
+a)
+%{
+int cc=0,wc=0,sc=0,lc=0;
+%}
+%%
+[ ]{sc++;cc++;}
+[ ^ \t\n ]+ 
+{wc++;cc+=yyleng;}
+[ \n ] {lc++;cc++;}
+[ \t ] {sc+=8;cc++;}
+%%
+int main()
+{
+char fname[20];
+printf(“Enter a filename:\n”); 
+scanf(“%s”,fname);
+yyin=fopen(fname,"r"); 
+yylex();
+fclose(yyin);
+printf("The no.of characters = %d\n",cc); 
+printf("The no.of spaces = %d\n",sc); 
+printf("The no.of words = %d\n",wc);
+}
+OUTPUT :
+gedit 101a.l
+lex 101a.l
+gcc lex.yy.c -ll
+./a.out
+Enter a file name :
+input.txt
+the no of characters = 10
+the no of spaces = 1
+the no of lines = 1
+the no of word = 2
+b)
+%{
+#include <stdio.h>
+int com = 0;
+%}
+%%
+"/\\*"([^*]|\\*+[^*/])*"\\*/" { com++; fprintf(yyout, " "); }
+.|\n { }
+%%
+int main()
+{
+ printf("write a c program\n");
+ yyout = fopen("output", "w");
+ yylex();
+ printf("comment=%d\n", com);
+ fclose(yyout);
+ return 0;
+}
+OUTPUT :
+lex 7.l
+gcc lex.yy.c -ll
+./a.out
+write a c programm
+#include<stdio.h>
+int main()
+{
+printf("hi")
+}
+comment=0
