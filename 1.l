@@ -1,4 +1,4 @@
-a)
+#1a
 %{
 int cc=0,wc=0,sc=0,lc=0;
 %}
@@ -21,18 +21,8 @@ printf("The no.of characters = %d\n",cc);
 printf("The no.of spaces = %d\n",sc); 
 printf("The no.of words = %d\n",wc);
 }
-OUTPUT :
-gedit 101a.l
-lex 101a.l
-gcc lex.yy.c -ll
-./a.out
-Enter a file name :
-input.txt
-the no of characters = 10
-the no of spaces = 1
-the no of lines = 1
-the no of word = 2
-b)
+
+#1b
 %{
 #include <stdio.h>
 int com = 0;
@@ -50,14 +40,3 @@ int main()
  fclose(yyout);
  return 0;
 }
-OUTPUT :
-lex 7.l
-gcc lex.yy.c -ll
-./a.out
-write a c programm
-#include<stdio.h>
-int main()
-{
-printf("hi")
-}
-comment=0
